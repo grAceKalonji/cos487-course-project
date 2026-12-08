@@ -24,3 +24,6 @@ processed/
 
 # macOS
 .DS_Store
+
+# submission folder for Part 3 (built by apps.llm.evaluation.package_results)
+Retrieval Results/

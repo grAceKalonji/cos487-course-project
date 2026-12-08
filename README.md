@@ -6,6 +6,9 @@ searching a collection of 34,308 arXiv papers (2,275,574 paragraphs) at the pape
   interface, in `apps/`. BM25 is the baseline for Part 2.
 - **Part 2** (marcelsSearchParty, Grace Kalonji): dense (SciNCL) and sparse neural (SPLADE) retrieval,
   fine-tuned on the Train queries, in `part2/`. See [Part 2: Neural Retrieval](#part-2-neural-retrieval).
+- **Part 3** (Grace Kalonji and Jack Bergin): LLM-based retrieval with open-source Qwen3 models
+  (question expansion, reranking, paragraph expansion) on top of fine-tuned SPLADE, in `apps/llm/`.
+  See [Part 3: LLM-based Retrieval](#part-3-llm-based-retrieval).
 
 ## Team Details
 Name: Search Party
@@ -27,6 +30,7 @@ apps/
 ├── processing/        Scripts for pre-processing data
 ├── retrieval/         Retrieval systems and index script
 ├── evaluation/        Evaluation scripts
+├── llm/               Part 3 LLM-based retrieval (see apps/llm/README.md)
 ├── prod/
     ├── backend/           Search service backend
     └── frontend/          Search interface
@@ -128,6 +132,22 @@ python -m part2.package_results                      # builds submission/Retriev
 Part 2 needs Part 1's BM25 Study runs in `data/part1_runs/` (made by `bash bin/run.sh --eval`) and a
 CUDA GPU for encoding the corpus (about 3.5 hours on an RTX A5000 for SciNCL).
 
+## Part 3: LLM-based Retrieval
+Part 3 lives in `apps/llm/`; `apps/llm/README.md` lists every stage, the file each one saves,
+the settings and the AI disclosure. On the GPU server, from the repository root:
+
+```bash
+python -m pip install "torch==2.7.1" --index-url https://download.pytorch.org/whl/cu126
+python -m pip install -r apps/llm/requirements.txt
+python -m unittest discover -s apps/llm/tests -t .
+bash bin/run.sh --llm                 # all stages in order; or name stages, or add --dry-run
+Rscript apps/llm/reporting/plots.R    # optional: ggplot versions of the figures (needs R)
+```
+
+It needs the frozen Part 1 BM25 runs, the Part 2 fine-tuned SPLADE runs, model and index in
+`data/` (listed in `apps/llm/README.md`). Results land in `data/runs/` and `data/evaluation/`,
+and the submission files in `Retrieval Results/`.
+
 ## Course Required Documentation
 
 ### Team Member Contributions
@@ -150,8 +170,20 @@ CUDA GPU for encoding the corpus (about 3.5 hours on an RTX A5000 for SciNCL).
 - TF-IDF System
 - Frontend Design
 - Part 2 (individual): all code in `part2/` (data loading, SciNCL and SPLADE retrieval, fine-tuning, evaluation, Test annotation, packaging)
+- Part 3: shared setup and SPLADE candidates, Model 2 (reranking), evaluation and significance testing, Workflow 4, merging the paper
 
 #### Jack Bergin
 
 - Preprocessor System
 - Frontend Construction
+- Part 3: Model 1 (question expansion), Model 3 (paragraph expansion), the figures (Python and R), and the README
+
+### AI Disclosure
+
+- **Part 3:** we used Claude (Anthropic) to help plan the Part 3 experiments (the choice of the three
+  LLM approaches and the Qwen3 models), to draft the first version of the code in `apps/llm/`, the
+  READMEs and the paper, and to help organize the Git commits and write the R figure script. We
+  reviewed every file and every section by hand, ran all the experiments ourselves on the USM GPU
+  server, and revised the writing before submitting. Details are in `apps/llm/README.md`.
+- Qwen3-4B and Qwen3-Reranker-4B are part of the Part 3 retrieval models themselves, not tools used
+  to write the project.
