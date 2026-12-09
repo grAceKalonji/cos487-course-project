@@ -2,20 +2,14 @@
 Code for the course project in COS487 Information Retrieval at the University of Southern Maine:
 searching a collection of 34,308 arXiv papers (2,275,574 paragraphs) at the paper and paragraph level.
 
-- **Part 1** (team Search Party): preprocessing, TF-IDF and BM25 retrieval, evaluation, and a search
-  interface, in `apps/`. BM25 is the baseline for Part 2.
-- **Part 2** (marcelsSearchParty, Grace Kalonji): dense (SciNCL) and sparse neural (SPLADE) retrieval,
-  fine-tuned on the Train queries, in `part2/`. See [Part 2: Neural Retrieval](#part-2-neural-retrieval).
 - **Part 3** (Grace Kalonji and Jack Bergin): LLM-based retrieval with open-source Qwen3 models
   (question expansion, reranking, paragraph expansion) on top of fine-tuned SPLADE, in `apps/llm/`.
   See [Part 3: LLM-based Retrieval](#part-3-llm-based-retrieval).
 
 ## Team Details
-Name: Search Party
+Name: Degenerates
 
 Members:
-- Clayton Durepos (Contact)
-- Ella Hawkins
 - Jack Bergin
 - Grace Kalonji
 
@@ -152,31 +146,15 @@ and the submission files in `Retrieval Results/`.
 
 ### Team Member Contributions
 
-#### Clayton Durepos
-
-- Backend System Architecture and Code
-- Evaluation Pipeline
-- `run.sh` branching for `--prod` and `--eval`
-- Post-Integration Frontend Design
-
-#### Ella Hawkins
-
-- Indexer Component
-- BM25 System
-- `install.sh`, `run.sh`
-
 #### Grace Kalonji
-
-- TF-IDF System
-- Frontend Design
-- Part 2 (individual): all code in `part2/` (data loading, SciNCL and SPLADE retrieval, fine-tuning, evaluation, Test annotation, packaging)
-- Part 3: shared setup and SPLADE candidates, Model 2 (reranking), evaluation and significance testing, Workflow 4, merging the paper
+- Part 3: shared setup and SPLADE candidates
+- Model 2 (reranking)
+- evaluation and significance testing
+- Workflow 4
 
 #### Jack Bergin
-
-- Preprocessor System
-- Frontend Construction
-- Part 3: Model 1 (question expansion), Model 3 (paragraph expansion), the figures (Python and R), and the README
+- Model 1 (question expansion)
+- Model 3 (paragraph expansion)
 
 ### AI Disclosure
 
