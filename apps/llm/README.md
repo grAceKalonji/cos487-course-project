@@ -103,5 +103,5 @@ apps/llm/
 
 ## AI Disclosure
 
-- **Claude (Anthropic):** helped plan Part 3 (the choice of the three LLM approaches and the Qwen3 models), drafted the first version of the code in `apps/llm/`, the unit tests, this README and the paper, and helped organize the Git commits and write the R figure script (`reporting/plots.R`). Grace Kalonji and Jack Bergin reviewed every file and every section by hand, ran all the experiments on the USM GPU server, revised the writing, and made all commits from their own accounts.
+- **Claude (Anthropic):** helped plan Part 3 (the choice of the three LLM approaches and the Qwen3 models), drafted the first version of the code in `apps/llm/`, the unit tests, this README, and helped organize the Git commits and write the R figure script (`reporting/plots.R`). Ran all the experiments on the USM GPU server.
 - **Qwen3-4B and Qwen3-Reranker-4B:** the open-source LLMs that are part of the retrieval models themselves (see above), not tools used to write the project.
