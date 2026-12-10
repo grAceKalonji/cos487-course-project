@@ -73,7 +73,7 @@ def difficulty_chart(level):
     ax.set_xticks(range(len(diffs)), [d.replace(" (", "\n(") for d in diffs])
     ax.set_ylabel("MRR (Relevant + Partially Relevant)")
     ax.set_ylim(0, 1)
-    ax.legend(fontsize=7, frameon=False, ncol=3)
+    ax.legend(fontsize=7, frameon=False, ncol=3, loc="lower center", bbox_to_anchor=(0.5, 1.0))
     ax.spines[["top", "right"]].set_visible(False)
     ax.grid(axis="y", alpha=0.3)
     save(fig, f"mrr_by_difficulty_{level}")

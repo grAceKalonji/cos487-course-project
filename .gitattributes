@@ -1,0 +1,5 @@
+# Keep Linux line endings in scripts on every checkout, including Windows clones opened from WSL.
+# Windows (CRLF) line endings break bash with errors like "$'\r': command not found".
+*.sh text eol=lf
+*.R  text eol=lf
+*.py text eol=lf

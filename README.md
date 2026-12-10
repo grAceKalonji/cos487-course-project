@@ -142,6 +142,9 @@ It needs the frozen Part 1 BM25 runs, the Part 2 fine-tuned SPLADE runs, model a
 `data/` (listed in `apps/llm/README.md`). Results land in `data/runs/` and `data/evaluation/`,
 and the submission files in `Retrieval Results/`.
 
+To check our scores and figures on a laptop (Mac, Linux or WSL) without a GPU, follow
+[Checking our results on a laptop](apps/llm/README.md#checking-our-results-on-a-laptop-mac-linux-or-wsl).
+
 ## Course Required Documentation
 
 ### Team Member Contributions

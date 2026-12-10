@@ -51,6 +51,51 @@ Quick checks before the full run: `python -m apps.llm.expansion.query_expansion 
 `python -m apps.llm.expansion.paragraph_expansion --candidates data/llm/candidates/study_top300.tsv --time_only 1000`
 (prints how long expanding every candidate would take, to choose a depth of 100 or 300).
 
+## Checking our results on a laptop (Mac, Linux or WSL)
+
+Scoring the submitted runs again and redrawing the figures needs no GPU and no torch. These steps
+were tested from a fresh clone with Python 3.12 and gave the same scores as the paper.
+
+- **Python 3.10 to 3.13.** `ranx` needs `lz4`, which does not install on newer versions yet.
+- **Ubuntu or WSL:** run `sudo apt install python3-venv python3-pip` first.
+- **WSL:** clone the repository and put `data/` in your WSL home folder (`~`), not under `/mnt/c`.
+  Windows folders are very slow from WSL.
+
+```bash
+python3 -m venv .venv && source .venv/bin/activate
+python -m pip install numpy scipy ranx matplotlib
+```
+
+Put these files in `data/` (names must match exactly; Linux is case-sensitive):
+
+```text
+data/Study.json, data/qrels/                                         course data
+data/part1_runs/TheSearchParty_{paper,paragraph}_bm25_study.tsv      Part 1 BM25 runs
+data/part2_runs/marcelsSearchParty_{paper,paragraph}_sparseFinetuned_study.tsv   Part 2 runs
+data/runs/                     copy every .tsv from our "Retrieval Results" folder here
+```
+
+Then, from the repository root:
+
+```bash
+python -m unittest discover -s apps/llm/tests -t .   # 20 tests
+python -m apps.llm.evaluation.score                  # data/evaluation/results_*.{json,md}
+python -m apps.llm.evaluation.significance           # data/evaluation/significance_*
+python -m apps.llm.evaluation.by_difficulty          # data/evaluation/mrr_by_difficulty_*.csv
+python -m apps.llm.reporting.plot_results            # data/evaluation/figures/
+Rscript apps/llm/reporting/plots.R                   # optional, needs R with ggplot2, jsonlite, dplyr, tidyr
+```
+
+Run these modules directly: `bash bin/run.sh --llm` checks for torch first, so it stops on a laptop
+install.
+
+- **Workflow 4** is left out of "Retrieval Results" by default (see below), so its scores can only
+  be checked with its `*_Model4_study.tsv` files from the GPU server in `data/runs/`.
+- **Running the LLM steps themselves** needs an NVIDIA GPU with CUDA and takes hours (see Setup).
+  WSL2 can use the Windows NVIDIA driver with the same install commands; give WSL enough memory
+  in `.wslconfig` to load the Part 2 index. On a Mac with Apple silicon, `pip install torch==2.7.1`
+  from PyPI works and the code uses the Apple GPU (MPS), but we did not run the pipeline that way.
+
 ## Pipeline: what each step saves
 
 Every step writes its output to disk before the next one starts, so evaluation only reads files
